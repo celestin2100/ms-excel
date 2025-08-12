@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive deep-dive into Microsoft Excel Ribbon, worksheets, formulas, PivotTables, VBA and more">
+    <meta name="keywords" content="Microsoft Excel, Ribbon, Home tab, Formulas, PivotTables, VBA, Data tab, Review tab, Macros">
+    <meta name="author" content="Interactive Excel Guide">
+    <title>Microsoft Excel Features Explorer</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #217346;
+            --secondary: #107c10;
+            --accent: #ffb900;
+            --text: #323130;
+            --light: #f3f2f1;
+            --border: #edebe9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--light);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        /* --- ALWAYS-HORIZONTAL NAVIGATION --- */
+        nav {
+            background: white;
+            padding: 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        nav ul {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            border-right: 1px solid var(--border);
+            color: var(--text);
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            font-weight: 600;
+            font-size: 0.95rem;
+            width: auto;
+        }
+
+        nav button:last-child {
+            border-right: none;
+        }
+
+        nav button:hover,
+        nav button.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .section {
+            background: white;
+            margin: 2rem 0;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .feature-card {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .feature-card h3 {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .interactive-demo {
+            background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+
+        .demo-button {
+            background: var(--accent);
+            color: var(--text);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 0.5rem;
+        }
+
+        .demo-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 1rem 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .excel-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 2px;
+            background: #e8e8e8;
+            padding: 2px;
+            border-radius: 5px;
+            max-width: 400px;
+            margin: 1rem auto;
+        }
+
+        .excel-cell {
+            background: white;
+            border: 1px solid #ccc;
+            padding: 0.5rem;
+            text-align: center;
+            font-family: monospace;
+            font-size: 0.8rem;
+            min-height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .excel-header {
+            background: #f2f2f2;
+            font-weight: bold;
+        }
+
+        .search-box {
+            position: relative;
+            max-width: 400px;
+            margin: 1rem auto;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.8rem 2.5rem 0.8rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 25px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+        }
+
+        footer {
+            background: var(--text);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        .social-links {
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+            color: var(--primary);
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            background-color: var(--text);
+            color: white;
+            text-align: center;
+            border-radius: 6px;
+            padding: 0.5rem;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><i class="fab fa-microsoft"></i> Microsoft Excel Features Explorer</h1>
+        <p class="subtitle">Interactive deep-dive into every tab, formula, PivotTable and more</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><button onclick="showSection('interface')" class="nav-btn active">Interface</button></li>
+            <li><button onclick="showSection('file')" class="nav-btn">File Tab</button></li>
+            <li><button onclick="showSection('home')" class="nav-btn">Home Tab</button></li>
+            <li><button onclick="showSection('insert')" class="nav-btn">Insert Tab</button></li>
+            <li><button onclick="showSection('pageLayout')" class="nav-btn">Page Layout</button></li>
+            <li><button onclick="showSection('formulas')" class="nav-btn">Formulas</button></li>
+            <li><button onclick="showSection('data')" class="nav-btn">Data Tab</button></li>
+            <li><button onclick="showSection('review')" class="nav-btn">Review Tab</button></li>
+            <li><button onclick="showSection('view')" class="nav-btn">View Tab</button></li>
+            <li><button onclick="showSection('pivot')" class="nav-btn">PivotTables</button></li>
+            <li><button onclick="showSection('vba')" class="nav-btn">VBA & Macros</button></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search Excel features..." onkeyup="searchFeatures()">
+            <i class="fas fa-search"></i>
+        </div>
+
+        <!-- Interface Overview -->
+        <section id="interface" class="section active">
+            <h2><i class="fas fa-th"></i> Excel Interface & Structure</h2>
+            <p>Excel organizes data in <strong>workbooks</strong> (files) and <strong>worksheets</strong> (tabs with a rows-and-columns grid). Each cell is identified by a cell reference like A3 or B6.</p>
+            
+            <div class="excel-grid">
+                <div class="excel-cell excel-header"></div>
+                <div class="excel-cell excel-header">A</div>
+                <div class="excel-cell excel-header">B</div>
+                <div class="excel-cell excel-header">C</div>
+                <div class="excel-cell excel-header">D</div>
+                
+                <div class="excel-cell excel-header">1</div>
+                <div class="excel-cell">Name</div>
+                <div class="excel-cell">Sales</div>
+                <div class="excel-cell">Region</div>
+                <div class="excel-cell">Date</div>
+                
+                <div class="excel-cell excel-header">2</div>
+                <div class="excel-cell">Alice</div>
+                <div class="excel-cell">1500</div>
+                <div class="excel-cell">West</div>
+                <div class="excel-cell">2-Jan</div>
+                
+                <div class="excel-cell excel-header">3</div>
+                <div class="excel-cell">Bob</div>
+                <div class="excel-cell">2200</div>
+                <div class="excel-cell">East</div>
+                <div class="excel-cell">3-Jan</div>
+            </div>
+
+            <img src="https://cdn-ilacncj.nitrocdn.com/RtZAOJSIpUfqnjeuokJknkjieDmOhMZE/assets/images/optimized/rev-f530b2d/excelchamps.com/wp-content/uploads/2022/12/1-tabs-dialog-launcher-options-groups.png" alt="Excel workbook with multiple worksheets and the Ribbon">
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>Worksheet Tabs</h3>
+                    <p>Located at the bottom. Rename, reorder, color-code, or hide them to keep data organized.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Name Box & Formula Bar</h3>
+                    <p>Displays the active cell address and shows/formulas you type or edit.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- File Tab -->
+        <section id="file" class="section">
+            <h2><i class="fas fa-file-alt"></i> File Tab (Backstage View)</h2>
+            <p>Everything file-level: create, open, save, print, share, export, and Excel Options.</p>
+            <img src="https://excelchamps.com/wp-content/uploads/2023/05/2-go-to-file-tab.png" alt="Excel Backstage view showing file options">
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>Save & AutoSave</h3>
+                    <p>Ctrl+S saves to OneDrive for real-time collaboration. AutoSave keeps every change.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Export & PDF</h3>
+                    <p>One-click PDF creation or export to CSV, ODS, and other formats.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Home Tab -->
+        <section id="home" class="section">
+            <h2><i class="fas fa-home"></i> Home Tab - Daily Toolkit</h2>
+            <p>Core editing and formatting commands in one place.</p>
+            <img src="https://www.sitesbay.com/excel/images/home-tab-in-excel-tutorial.png" alt="Home tab showing Clipboard, Font, and Alignment groups">
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>Clipboard Group</h3>
+                    <p>Cut, Copy, Paste, and Format Painter for lightning-fast styling.</p>
+                    <div class="interactive-demo">
+                        <button class="demo-button" onclick="showAutofillDemo()">AutoFill Demo</button>
+                        <p id="autofillDemo" style="margin-top: 1rem;">Drag the fill handle to extend a pattern!</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <h3>Font & Alignment</h3>
+                    <p>Typeface, size, colors, borders, wrap text, merge cells, and more.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Number Formats</h3>
+                    <p>Currency, percentage, date, time, accounting, fractions, scientific.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Conditional Formatting</h3>
+                    <p>Color scales, data bars, icon sets that react to your data.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Insert Tab -->
+        <section id="insert" class="section">
+            <h2><i class="fas fa-plus-circle"></i> Insert Tab - Objects & Visuals</h2>
+            <p>Add tables, charts, pictures, links, and controls.</p>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>PivotTables & PivotCharts</h3>
+                    <p>Drag-and-drop data summarization engine - no formulas needed.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Charts & Sparklines</h3>
+                    <p>Column, line, pie, combo, plus mini in-cell sparklines for trends.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Slicers & Timelines</h3>
+                    <p>Interactive filters for PivotTables and regular tables.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Controls & Form Controls</h3>
+                    <p>Buttons, checkboxes, drop-down lists for user-friendly sheets.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page Layout Tab -->
+        <section id="pageLayout" class="section">
+            <h2><i class="fas fa-print"></i> Page Layout Tab - Print & Themes</h2>
+            <p>Control how sheets look on screen and on paper.</p>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>Print Area & Titles</h3>
+                    <p>Set exactly what prints and repeat header rows on every page.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Themes & Colors</h3>
+                    <p>Professional color palettes and fonts across the whole workbook.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Background & Gridlines</h3>
+                    <p>Add watermarks or remove gridlines for clean dashboards.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formulas Tab -->
+        <section id="formulas" class="section">
+            <h2><i class="fas fa-calculator"></i> Formulas Tab - Calculation Hub</h2>
+            <p>Everything formula-related: functions, auditing, and calculation settings.</p>
+            <img src="https://indiaexcel.com/wp-content/uploads/2016/08/Function-Library-group-Formulas-tab-ribbon-MS-Excel-1.png" alt="Formulas tab showing Function Library">
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>Function Library</h3>
+                    <p>450+ functions: SUM, VLOOKUP, XLOOKUP, INDEX/MATCH, IF, LET, LAMBDA.</p>
+                    <div class="interactive-demo">
+                        <button class="demo-button" onclick="showFormulaDemo()">Live Formula</button>
+                        <p id="formulaDemo" style="margin-top: 1rem; font-family: monospace;">=SUM(A1:A10)</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <h3>Formula Auditing</h3>
+                    <p>Trace precedents, dependents, evaluate step-by-step, error checking.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Defined Names</h3>
+                    <p>Create readable names for ranges (e.g. "SalesData") instead of B2:B100.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Calculation Options</h3>
+                    <p>Automatic, manual, or iterative calculation to control performance.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Tab -->
+        <section id="data" class="section">
+            <h2><i class="fas fa-database"></i> Data Tab - Import & Transform</h2>
+            <p>Get data, clean it, analyze it.</p>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>Get Data (Power Query)</h3>
+                    <p>Connect to CSV, JSON, SQL, web pages, APIs, SharePoint, and more.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Sort & Filter</h3>
+                    <p>Multi-level sorts, advanced filters, slicers, timelines.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Data Validation</h3>
+                    <p>Drop-down lists, numeric limits, custom rules with alerts.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>What-If Analysis</h3>
+                    <p>Goal Seek, Scenario Manager, Data Tables for modeling.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Review Tab -->
+        <section id="review" class="section">
+            <h2><i class="fas fa-check-circle"></i> Review Tab - Collaboration</h2>
+            <p>Proofing, comments, protection.</p>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>Comments & Notes</h3>
+                    <p>Threaded conversations anchored to specific cells.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Track Changes</h3>
+                    <p>See who changed what and when in shared workbooks.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Protect Sheet/Workbook</h3>
+                    <p>Lock formulas while allowing data entry in specific cells.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- View Tab -->
+        <section id="view" class="section">
+            <h2><i class="fas fa-eye"></i> View Tab - Display & Navigation</h2>
+            <p>Control how you see and navigate your workbook.</p>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>Freeze Panes</h3>
+                    <p>Keep headers visible while scrolling large datasets.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Workbook Views</h3>
+                    <p>Normal, Page Layout, Page Break Preview, Custom Views.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Macros</h3>
+                    <p>Record repetitive actions or write VBA code for automation.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PivotTables -->
+        <section id="pivot" class="section">
+            <h2><i class="fas fa-table"></i> PivotTables Deep-Dive</h2>
+            <p>Instantly summarize thousands of rows without writing formulas.</p>
+            <img src="https://i.ytimg.com/vi/uyW8VdhSPhg/hq720.jpg?sqp=-oaymwE7CK4FEIIDSFryq4qpAy0IARUAAAAAGAElAADIQj0AgKJD8AEB-AH-CYAC0AWKAgwIABABGH8gHSgpMA8=&rs=AOn4CLB7SU-j7TDrvcvwFqo-oce23mN88A" alt="PivotTable showing sales by region and product">
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>Create in 3 Clicks</h3>
+                    <p>Insert → PivotTable → select data → drag fields to Rows, Columns, Values.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Slicers & Timelines</h3>
+                    <p>Interactive dashboard filters with one-click filtering.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Calculated Fields</h3>
+                    <p>Add new metrics inside the PivotTable without modifying source data.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>PivotCharts</h3>
+                    <p>Dynamic charts that update when you filter the PivotTable.</p>
+                </div>
+            </div>
+
+            <div class="interactive-demo">
+                <button class="demo-button" onclick="togglePivotDemo()">Show Pivot Demo</button>
+                <div id="pivotDemo" style="display: none; margin-top: 1rem;">
+                    <p><strong>Sample Pivot Layout:</strong></p>
+                    <ul style="text-align: left; max-width: 300px; margin: 0 auto;">
+                        <li>Rows: Region</li>
+                        <li>Columns: Product</li>
+                        <li>Values: SUM(Sales)</li>
+                        <li>Filter: Year</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- VBA & Macros -->
+        <section id="vba" class="section">
+            <h2><i class="fas fa-code"></i> VBA & Macros - Automation</h2>
+            <p>Turn repetitive tasks into one-click solutions.</p>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>Record Macro</h3>
+                    <p>Developer → Record Macro → perform actions → stop. Excel writes VBA for you.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>VBA Editor (Alt+F11)</h3>
+                    <p>Full IDE with IntelliSense, debugging, user forms, and advanced scripting.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>User Defined Functions (UDFs)</h3>
+                    <p>Create custom worksheet functions like =MYTAX(income).</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Event-Driven Code</h3>
+                    <p>Auto-run macros when workbook opens, cell changes, or button clicks.</p>
+                </div>
+            </div>
+
+            <div class="interactive-demo">
+                <button class="demo-button" onclick="showVBADemo()">Sample VBA Macro</button>
+                <pre id="vbaDemo" style="display: none; background: #1e1e1e; color: #d4d4d4; padding: 1rem; border-radius: 5px; text-align: left; overflow-x: auto;">
+Sub FormatSalesReport()
+    'Auto-format a sales report
+    With Range("A1").CurrentRegion
+        .Style = "Currency"
+        .Columns.AutoFit
+        .Interior.Color = RGB(242, 242, 242)
+    End With
+End Sub
+                </pre>
+            </div>
+        </section>
+
+        <!-- Quick Reference -->
+        <section class="section" style="display: block;">
+            <h2><i class="fas fa-table"></i> Quick Reference Table</h2>
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; margin: 1rem 0;">
+                    <thead>
+                        <tr style="background: var(--primary); color: white;">
+                            <th style="padding: 1rem; text-align: left;">Task</th>
+                            <th style="padding: 1rem; text-align: left;">Where to Find It</th>
+                            <th style="padding: 1rem; text-align: left;">Pro Tip</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding: 1rem; border-bottom: 1px solid var(--border);">Create PivotTable</td>
+                            <td style="padding: 1rem; border-bottom: 1px solid var(--border);">Insert → PivotTable</td>
+                            <td style="padding: 1rem; border-bottom: 1px solid var(--border);">Use Ctrl+T first to make data a Table</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1rem; border-bottom: 1px solid var(--border);">Sum a Column</td>
+                            <td style="padding: 1rem; border-bottom: 1px solid var(--border);">Home → AutoSum (Σ)</td>
+                            <td style="padding: 1rem; border-bottom: 1px solid var(--border);">Or Alt+= keyboard shortcut</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1rem; border-bottom: 1px solid var(--border);">Freeze Top Row</td>
+                            <td style="padding: 1rem; border-bottom: 1px solid var(--border);">View → Freeze Panes</td>
+                            <td style="padding: 1rem; border-bottom: 1px solid var(--border);">Keeps headers visible while scrolling</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1rem; border-bottom: 1px solid var(--border);">VLOOKUP Alternative</td>
+                            <td style="padding: 1rem; border-bottom: 1px solid var(--border);">Formulas → XLOOKUP</td>
+                            <td style="padding: 1rem; border-bottom: 1px solid var(--border);">More flexible than VLOOKUP</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1rem;">Enable Developer Tab</td>
+                            <td style="padding: 1rem;">File → Options → Customize Ribbon</td>
+                            <td style="padding: 1rem;">Check "Developer" to access VBA</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Microsoft Excel Features Explorer - Interactive Guide</p>
+        <p>Built with ❤️ for the Excel community</p>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-microsoft"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // Search
+        function searchFeatures() {
+            const term = document.getElementById('searchInput').value.toLowerCase();
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                const text = section.textContent.toLowerCase();
+                section.style.display = text.includes(term) || term === '' ? 'block' : 'none';
+            });
+            if (term !== '') document.getElementById('interface').style.display = 'block';
+        }
+
+        // Interactive demos
+        function showAutofillDemo() {
+            document.getElementById('autofillDemo').innerHTML = 
+                'Select A1:A2 with 1 and 2 → drag the small square handle down to auto-continue the series';
+        }
+        function showFormulaDemo() {
+            document.getElementById('formulaDemo').innerHTML = 
+                '=SUM(A1:A10)  =AVERAGE(B1:B10)  =IF(C1>100,"High","Low")';
+        }
+        function togglePivotDemo() {
+            const el = document.getElementById('pivotDemo');
+            el.style.display = el.style.display === 'none' ? 'block' : 'none';
+        }
+        function showVBADemo() {
+            const el = document.getElementById('vbaDemo');
+            el.style.display = el.style.display === 'none' ? 'block' : 'none';
+        }
+    </script>
+</body>
+</html>
